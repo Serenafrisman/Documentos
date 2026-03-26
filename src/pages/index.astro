@@ -1,11 +1,139 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const songs = [
+  {
+    title: "Fortnight",
+    artist: "Taylor Swift",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW3SILpT91jHUVbYMSdedgBowxoDVTQhqCKA&s"
+  },
+  {
+    title: "MONACO",
+    artist: "Bad Bunny",
+    image: "https://i1.sndcdn.com/artworks-wLNoU8Pdpdyf-0-t500x500.jpg"
+  },
+  {
+    title: "Blinding Lights",
+    artist: "The Weeknd",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1So3cmo4TWaKw_H-H96viFiffq5e1Rv1KtxLbC5kYXp1T7alIHLKdxnEnVsWOSHRq4GFIC640diN5pY2p9Z-F548bJ7q5Y2dq-dMNO0fvhtTtuFsNOQ&s&ec=121584920"
+  },
+  {
+    title: "What Was I Made For?",
+    artist: "Billie Eilish",
+    image: "data:image/jpeg;base64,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"
+  },
+  {
+    title: "FE!N",
+    artist: "Travis Scott",
+    image: "https://picsum.photos/300?random=5"
+  }
+];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Top Canciones 2025</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  </head>
+
+  <body>
+    <h1>Top 5 Canciones 2025</h1>
+
+    <div class="grid">
+      {songs.map((song, index) => (
+        <div class="card">
+          <div class="img-container">
+            <img src={song.image} alt={song.title} />
+            <span class="rank">#{index + 1}</span>
+          </div>
+
+          <div class="info">
+            <h2>{song.title}</h2>
+            <p>{song.artist}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+        background-size: 300% 300%;
+        animation: gradientMove 10s ease infinite;
+        color: #222;
+        text-align: center;
+      }
+
+      @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      h1 {
+        margin: 30px 0;
+        font-weight: 700;
+        color: #333;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 25px;
+        padding: 20px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        transition: transform 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-8px) scale(1.03);
+      }
+
+      .img-container {
+        position: relative;
+      }
+
+      img {
+        width: 100%;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+      }
+
+      .rank {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: linear-gradient(45deg, #ff6a00, #ff0080);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .info {
+        padding: 12px;
+      }
+
+      h2 {
+        font-size: 15px;
+        margin: 5px 0;
+      }
+
+      p {
+        font-size: 13px;
+        color: #555;
+        margin: 0;
+      }
+    </style>
+  </body>
+</html>
